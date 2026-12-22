@@ -126,12 +126,12 @@
       "name": "本地歌词",
       "description": "从本地目录自动匹配 LRC / ASS / SRT 歌词文件，支持多目录扫描与手动导入。",
       "author": "Dimensional Radio",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "kind": "lyrics",
       "license": "Apache-2.0",
       "homepage": "https://github.com/Gorden-86/DimensionalRadio-Plugins",
       "file": "DimensionalRadio.Plugins.LocalLyrics.dll",
-      "fileMd5": "4b1b22798811cf2fef2c20e90e03aebe",
+      "fileMd5": "dbe33b7b463ca5b60cfdc6de66f9708b",
       "deps": [
         {
           "file": "ChineseConverter.dll",
@@ -165,12 +165,12 @@
         }
       ],
       "downloadUrl": "https://raw.githubusercontent.com/Gorden-86/DimensionalRadio-Plugins/main/packages/locallyrics-plugin.zip",
-      "md5": "3ad9196724cca43f50331cfefd167a3d",
-      "size": 7502574,
-      "notes": "1.0.2：附带歌词制作署名行（兼容 QQ 音乐「词：」「曲：」写法），供麻枝准曲目识别。",
+      "md5": "51c973d8b894e14fc9186acf766f5a3d",
+      "size": 7187376,
+      "notes": "1.0.3：修复 QQ 音乐 QRC 歌词首句缺失中文翻译与罗马音的问题。",
       "privacyPolicy": "- **文件读取**：只扫你在设置里填的本地歌词目录；设置里的「探测目录」也只是看 QQ 音乐 / 酷狗的常见缓存路径在不在，不读文件内容。\n- **数据去向**：匹配按文件名进行，命中后就在本机解析显示；文件名、目录和歌词内容都不上传，本插件不发起任何网络请求。\n- 目录设置只存在本机。",
-      "sha256": "305f4d8ba99e52594ba225d7ec14edc53a482f85a53b39d8d97671e6e6bb18a9",
-      "fileSha256": "b8ce6c383d5342b225357c4dee76b4b3177c8640f1e3a65809b01dfaf70b4f54"
+      "sha256": "cab849b22ca3b05e5109e3fc856a99482fab049f8e039d78784a3ec5fd5b0c82",
+      "fileSha256": "f3103ef261d348c69253b8ef4ccab68fb07fab38b08d94330f840522520533e2"
     },
     {
       "id": "lyrics-panel",
