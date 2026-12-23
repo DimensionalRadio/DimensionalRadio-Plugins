@@ -71,14 +71,14 @@
     {
       "id": "lyrics",
       "name": "在线歌词",
-      "description": "按歌名和歌手找歌词，支持 Apple 逐字、网易云、QQ 音乐、酷狗和 LRCLIB。",
+      "description": "按歌名和歌手找歌词，支持 Apple 逐字、网易云、QQ 音乐、酷狗、LRCLIB 和次元电台整合源。",
       "author": "Dimensional Radio",
-      "version": "1.4.5",
+      "version": "1.4.6",
       "kind": "lyrics",
       "license": "Apache-2.0",
       "homepage": "https://github.com/Gorden-86/DimensionalRadio-Plugins",
       "file": "DimensionalRadio.Plugins.Lyrics.dll",
-      "fileMd5": "f42c03489736ceef5acf1a91bf42f60e",
+      "fileMd5": "65f146e90ed251f590387388424022e8",
       "deps": [
         {
           "file": "ChineseConverter.dll",
@@ -112,14 +112,14 @@
         }
       ],
       "downloadUrl": "https://raw.githubusercontent.com/Gorden-86/DimensionalRadio-Plugins/main/packages/lyrics-plugin.zip",
-      "md5": "de668bc221801586472b4679986c664f",
-      "size": 7529785,
-      "notes": "1.4.5：附带歌词制作署名供麻枝准曲目识别；网易云歌词附带歌曲 ID 供正在播放页显示热评。",
+      "md5": "2bae017c2c77b0796335b210090336d5",
+      "size": 7227853,
+      "notes": "1.4.6：新增次元电台整合源（lrcmux / PetitLyrics）；Apple 歌词对日文歌先查日区，一个区没有合适结果再换另一个区。",
       "recommended": true,
       "termsOfUse": "- 本插件仅按当前播放曲目在线检索歌词用于本地实时展示，不提供音视频下载或再分发。\n- 歌词内容来源于对应第三方平台及公共歌词库，版权归原权利人所有，仅供个人学习与桌面欣赏使用。",
-      "privacyPolicy": "- **网络请求**：切歌时将正在播放曲目的歌名、歌手、专辑名与时长发送到你在设置中启用的公开歌词接口（Apple 曲库 / lrc.red、网易云音乐、QQ 音乐、酷狗音乐、LRCLIB）以检索歌词。\n- **数据范围**：请求仅包含曲目元数据，不携带你的个人身份信息；对应请求受各第三方服务商的隐私政策约束。",
-      "sha256": "f3e94a29c57b34c0bac4fe3be11ddb6898927d657fef1f149a068d1fb0f91057",
-      "fileSha256": "4ba7f252d45880a0d77395925c2ccd4db65255a4234a21d6c38452249900ff95"
+      "privacyPolicy": "- **网络请求**：切歌时将正在播放曲目的歌名、歌手、专辑名与时长发送到你在设置中启用的公开歌词接口（Apple 曲库 / lrc.red、网易云音乐、QQ 音乐、酷狗音乐、LRCLIB、次元电台整合源：lrcmux / PetitLyrics）以检索歌词。\n- **数据范围**：请求仅包含曲目元数据，不携带你的个人身份信息；对应请求受各第三方服务商的隐私政策约束。",
+      "sha256": "a14028a25b447aa568a1a28917370b41d2d24426bdee39763534dfd6308e3b52",
+      "fileSha256": "ece8a01830b6a9472b1829f493eba5ada8c930e0aee8a9282146bd2eb758298e"
     },
     {
       "id": "local-lyrics",
