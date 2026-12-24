@@ -13,7 +13,7 @@
 [![Manifest](https://img.shields.io/badge/manifest-v3-8B5CF6?style=flat-square)](plugins.json)
 [![License](https://img.shields.io/badge/license-Apache--2.0-34D399?style=flat-square)](LICENSE)
 
-[主程序仓库](https://github.com/Gorden-86/DimensionalRadio) · [插件开发指南](sdk/README.md) · [SDK API 文档](sdk/API.md) · [样式包制作指南](themes/README.md) · [投稿指南](CONTRIBUTING.md)
+[主程序仓库](https://github.com/DimensionalRadio/DimensionalRadio) · [插件开发指南](sdk/README.md) · [SDK API 文档](sdk/API.md) · [样式包制作指南](themes/README.md) · [投稿指南](CONTRIBUTING.md)
 
 </div>
 

@@ -155,7 +155,7 @@ my-theme.zip
      "kind": "theme",
      "license": "Apache-2.0",
      "homepage": "https://github.com/你的仓库",
-     "downloadUrl": "https://raw.githubusercontent.com/Gorden-86/DimensionalRadio-Plugins/main/packages/theme-my-theme.zip",
+     "downloadUrl": "https://raw.githubusercontent.com/DimensionalRadio/DimensionalRadio-Plugins/main/packages/theme-my-theme.zip",
      "md5": "填32位小写MD5",
      "size": 123456
    }

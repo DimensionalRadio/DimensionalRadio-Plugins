@@ -27,7 +27,7 @@
 4. 提交 PR 并附上源码仓库链接与本地运行截图。
 
 ### 方式二：通过 Issue 投稿
-如果不熟悉 Git 操作，也可以前往 [Issues](https://github.com/Gorden-86/DimensionalRadio-Plugins/issues) 选择「插件 / 样式包投稿」模板提交你的开源仓库链接与说明。
+如果不熟悉 Git 操作，也可以前往 [Issues](https://github.com/DimensionalRadio/DimensionalRadio-Plugins/issues) 选择「插件 / 样式包投稿」模板提交你的开源仓库链接与说明。
 
 ---
 

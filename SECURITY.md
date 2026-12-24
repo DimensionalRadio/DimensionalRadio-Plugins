@@ -31,7 +31,7 @@
 
 请通过以下通道私密报告：
 - 前往本仓库 **Security → Advisories → Report a vulnerability**：
-  `https://github.com/Gorden-86/DimensionalRadio-Plugins/security/advisories/new`
+  `https://github.com/DimensionalRadio/DimensionalRadio-Plugins/security/advisories/new`
 
 ### 处理承诺
 - 通常在 **72 小时内** 确认受理；

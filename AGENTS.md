@@ -8,7 +8,7 @@
 
 本仓库是 **次元电台（Dimensional Radio）** 的官方插件、运行时与样式包分发仓库，供主程序「插件中心」在线拉取清单、校验完整性与一键安装。
 
-主程序仓库：`https://github.com/Gorden-86/DimensionalRadio`
+主程序仓库：`https://github.com/DimensionalRadio/DimensionalRadio`
 
 ---
 
