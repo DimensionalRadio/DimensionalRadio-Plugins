@@ -349,6 +349,27 @@
       "fileSha256": "f1b8042df111e8fe425af98f98e6bce128b85e9f77ece164acdd61a381dc4eac"
     },
     {
+      "id": "hitokoto",
+      "name": "桌面一言",
+      "description": "桌面语录挂件，支持动画/游戏/诗词分类、自定义语录与一键收藏、自动换句及离线兜底。",
+      "author": "Gorden",
+      "version": "1.0.0",
+      "kind": "plugin",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/DimensionalRadio/DimensionalRadio-Plugins",
+      "file": "DimensionalRadio.Plugins.Hitokoto.dll",
+      "fileMd5": "ff2bd1f803cd163e64054223c1be0298",
+      "deps": [],
+      "downloadUrl": "https://raw.githubusercontent.com/DimensionalRadio/DimensionalRadio-Plugins/main/packages/hitokoto-plugin.zip",
+      "md5": "9e979f5a9cde6f38256f7d1705428a9c",
+      "size": 33862,
+      "notes": "1.0.0：首发，支持二次元/动画/游戏/文学诗词/全部/自定义六类语录、右键一键收藏与自定义句库编辑、透明极简与毛玻璃卡片外观、背景自动反色与离线兜底。",
+      "privacyPolicy": "- **网络请求**：仅在选择在线分类时，向第三方公开接口一言 Hitokoto（`v1.hitokoto.cn`）请求随机语录；选择「自定义」分类时不发起任何网络请求。\n- **数据范围**：请求仅包含所选分类参数（如 `c=a`），不携带设备标识、播放记录或任何个人身份信息；对应请求受该第三方服务商的隐私政策约束。\n- **本地存储**：收藏与手动添加的自定义句子仅保存在本机 `%LOCALAPPDATA%\\DimensionalRadio\\plugins-data\\hitokoto\\custom-quotes.txt`，不会上传或同步至任何服务器。\n- **离线兜底**：断网或接口限流时自动切换为插件内置语录。",
+      "termsOfUse": "- 本插件仅用于个人桌面欣赏与语录展示，不提供批量抓取、数据导出或再分发服务。\n- 在线语录内容来源于一言 Hitokoto（`v1.hitokoto.cn`）及对应投稿者，版权归原作者与作品方所有。",
+      "sha256": "e4a7e8902a05f1997409573965c118084f0146ffd903390e96516a7e13d49c1c",
+      "fileSha256": "f643deb0fbc3fdcd8e2b4a3022964f000a414fcbc447c81e67e0a916237a1e41"
+    },
+    {
       "id": "teal",
       "name": "暗夜深青",
       "description": "深青色的暗色配色。",
