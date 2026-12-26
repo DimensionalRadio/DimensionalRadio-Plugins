@@ -6,7 +6,7 @@
 
 **为次元电台打造的官方扩展、桌面挂件与主题样式包生态。**
 
-主程序读取本仓库的 [`plugins.json`](plugins.json) 展示、下载与校验插件包；所有插件与依赖均经过 MD5 与契约版本双重核验。
+主程序读取本仓库的 [`plugins.json`](plugins.json) 展示、下载与校验插件包；所有插件与依赖均经过 SHA256/MD5 与契约版本双重核验。
 
 [![SDK](https://img.shields.io/badge/SDK-v1.4.1-6E78FF?style=flat-square)](sdk/README.md)
 [![Contract](https://img.shields.io/badge/contract-v1-5AB8FF?style=flat-square)](sdk/API.md)
