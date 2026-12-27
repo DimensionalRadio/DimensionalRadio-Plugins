@@ -25,12 +25,12 @@
       "name": "哔哩哔哩视频源",
       "description": "搜索 B 站视频，支持分 P 预览下载与清晰度重下。登录后可取 720P 以上。",
       "author": "Dimensional Radio",
-      "version": "1.1.5",
+      "version": "1.1.6",
       "kind": "wallpaper",
       "license": "Apache-2.0",
       "homepage": "https://github.com/DimensionalRadio/DimensionalRadio-Plugins",
       "file": "DimensionalRadio.Plugins.Bilibili.dll",
-      "fileMd5": "9cb4653e8aeebf16a09a59950fe7319e",
+      "fileMd5": "8452527c0152e1bae9b21ad05cbe5b7c",
       "deps": [
         {
           "file": "Microsoft.Win32.SystemEvents.dll",
@@ -59,14 +59,14 @@
         }
       ],
       "downloadUrl": "https://raw.githubusercontent.com/DimensionalRadio/DimensionalRadio-Plugins/main/packages/bilibili-plugin.zip",
-      "md5": "461b88e2c622db91b41731703c9560d5",
-      "size": 6869965,
-      "notes": "1.1.5：下载改为完整写入临时文件后再替换，取消不会留下半成品或损坏已有文件。",
+      "md5": "6b357f53ad4923717f3eb0c0d8337611",
+      "size": 6568980,
+      "notes": "1.1.6：支持直接输入 BV 号或视频链接查询，更新隐私政策说明。",
       "recommended": true,
       "termsOfUse": "- 本插件为非官方第三方辅助工具，仅响应用户主动发起的搜索、预览与本地缓存操作。\n- 视频及相关内容版权归原作者及哔哩哔哩所有，仅供个人学习与本地桌面美化使用，请遵守哔哩哔哩用户协议及著作权相关法律法规。",
-      "privacyPolicy": "- **网络请求**：响应你主动发起的操作访问哔哩哔哩接口（视频搜索、视频信息、分P与流地址获取、扫码登录轮询）。\n- **登录凭据**：扫码登录或手动填入的 Cookie 仅保存在本机，仅用于向哔哩哔哩请求你自己的数据，不会发送给任何其他服务器。\n- **本地缓存**：下载的视频仅保存在你指定的本地目录。对应网络请求受哔哩哔哩隐私政策约束。",
-      "sha256": "f3460956224eeefc5d9bb34cdd55d4a10b57e4921642f9f8762d316752381779",
-      "fileSha256": "19745dfcfaf7fb92188bb3efad0d5397c68242a41d28c63b66f23d4268789604"
+      "privacyPolicy": "- **网络请求**：响应你主动发起的操作访问哔哩哔哩接口（视频搜索、BV 号与链接直查、视频信息、分P与流地址获取、清晰度切换重下、扫码登录轮询）。\n- **登录凭据**：扫码登录或手动填入的 Cookie 仅保存在本机，仅用于向哔哩哔哩请求你自己的数据，不会发送给任何其他服务器。\n- **本地缓存**：下载的视频仅保存在你指定的本地目录。对应网络请求受哔哩哔哩隐私政策约束。",
+      "sha256": "768c17665b80b428e952cb25a532c4213cc7487663f788313b35638dea105922",
+      "fileSha256": "93403cb243841f67018b8419f462ed4a0c9eabdda92f37a37ef8f3ce820eb62f"
     },
     {
       "id": "lyrics",
