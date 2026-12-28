@@ -21,7 +21,7 @@
 
 ### 生命周期契约
 
-完整路径：加载（MD5 + 契约声明过关）→ `Initialize` 调一次 → 宿主按能力接口按需调方法 → 卸载/更新的收尾流程中 `Shutdown` 被调用 → 整个加载上下文被回收。
+完整路径：加载（SHA-256 + 签名/信任登记 + 契约声明过关）→ `Initialize` 调一次 → 宿主按能力接口按需调方法 → 卸载/更新的收尾流程中 `Shutdown` 被调用 → 整个加载上下文被回收。
 
 插件必须遵守的边界：
 
@@ -497,6 +497,7 @@ public sealed class MyOnlinePlugin : IRadioPlugin, ILegalNoticePlugin
 | `GetThemePalette` | `ThemePalette? ()` | （v1.4.1 新增）主程序当前生效主题的完整色盘快照（明暗标记 + 底色/面板/文字/强调/边框），供桌面组件做「跟随程序主题」实时换装；换主题时宿主会自动广播 `RefreshPanel()`；旧宿主默认返回 null |
 | `GetPlayback` | `PlaybackInfo? ()` | （v1.4.0 新增）当前播放快照（曲名、歌手、专辑、进度与总时长）；无会话或旧宿主返回 null |
 | `SendMediaCommand` | `void (MediaCommand command, double? seekSeconds = null)` | （v1.4.0 新增）向当前系统媒体会话下发播控指令（`PlayPause` / `Previous` / `Next` / `Seek`） |
+| `ShowToast` | `void (string message, string? accentHex = null)` | 弹出宿主统一轻提示（主程序有焦点时弹窗内气泡，焦点在桌面/其他应用时弹桌面右上角置顶提示）；旧宿主默认空实现 |
 | `GetHostControlState` | `HostControlState? ()` | （v1.6.0 新增）获取主程序当前壁纸、演出与播放器跳转能力状态快照；旧宿主默认返回 null |
 | `SendHostCommand` | `void (HostControlCommand command)` | （v1.6.0 新增）向主程序下发壁纸或演出控制指令（`ToggleWallpaperPause` / `ToggleWallpaperAudio` / `ExitWallpaper` / `ToggleShow` / `ToggleShowPause`）；旧宿主默认空实现 |
 | `ReadAudioSpectrum` | `bool (Span<float> destination)` | （v1.4.0 新增）读取系统默认输出设备的实时音频频谱电平（0–1），按对数频率划分为 `destination.Length` 个频段；宿主按需启停并多插件共享同一份 FFT 结果，有有效音频信号返回 `true`，静音或旧宿主返回 `false` |
@@ -603,7 +604,7 @@ Cookie、Token、API Key、Session、登录凭据都算敏感数据。契约要�
 
 **硬边界**（不是预留，是禁止）：摸宿主内部对象、自由写文件系统、注入界面控件、常驻后台、抢 Id。详见 sdk/README.md「插件不允许干什么」。
 
-**边界要说透的一句**：插件以 DLL 方式跑在主程序进程里，API 契约只能约束遵守规范的插件，无法限制恶意插件访问进程权限范围内的资源。宿主通过 MD5 校验和信任登记检查插件包的完整性与用户信任状态——这属于**加载前的信任检查机制，不是运行时安全隔离**：校验对不上能拦住被篡改的包，但拦不住一个用户主动信任的恶意插件做它权限内的事。当前没有进程隔离和沙箱。
+**边界要说透的一句**：插件以 DLL 方式跑在主程序进程里，API 契约只能约束遵守规范的插件，无法限制恶意插件访问进程权限范围内的资源。宿主通过 SHA-256 校验、签名与信任登记检查插件包的完整性与用户信任状态——这属于**加载前的信任检查机制，不是运行时安全隔离**：校验对不上能拦住被篡改的包，但拦不住一个用户主动信任的恶意插件做它权限内的事。当前没有进程隔离和沙箱。
 
 ## 七、示例
 

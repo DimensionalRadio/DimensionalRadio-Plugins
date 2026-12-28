@@ -6,9 +6,9 @@
 
 **为次元电台打造的官方扩展、桌面挂件与主题样式包生态。**
 
-主程序读取本仓库的 [`plugins.json`](plugins.json) 展示、下载与校验插件包；所有插件与依赖均经过 SHA256/MD5 与契约版本双重核验。
+主程序读取本仓库的 [`plugins.json`](plugins.json) 展示、下载与校验插件包；所有插件与依赖均经过 SHA-256、签名/信任登记与契约版本核验。
 
-[![SDK](https://img.shields.io/badge/SDK-v1.4.1-6E78FF?style=flat-square)](sdk/README.md)
+[![SDK](https://img.shields.io/badge/SDK-v1.6.0-6E78FF?style=flat-square)](sdk/README.md)
 [![Contract](https://img.shields.io/badge/contract-v1-5AB8FF?style=flat-square)](sdk/API.md)
 [![Manifest](https://img.shields.io/badge/manifest-v3-8B5CF6?style=flat-square)](plugins.json)
 [![License](https://img.shields.io/badge/license-Apache--2.0-34D399?style=flat-square)](LICENSE)
@@ -44,6 +44,7 @@
       "kind": "theme",
       "homepage": "https://github.com/作者/仓库",
       "downloadUrl": "https://github.com/作者/仓库/releases/download/v0.1.0/demo-theme.zip",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "md5": "57bb911b477a7be7315c6378ab93dc9f",
       "size": 445
     }
@@ -62,21 +63,23 @@
 | `license` | 是 | 分发协议，如 `MIT`、`Apache-2.0`。插件中心卡片会显示，必须与插件实际授权一致 |
 | `homepage` | 是 | 主页或发布页，没有下载地址时点按钮会打开它 |
 | `downloadUrl` | 否 | 插件包直链。给了才会出现「下载」按钮 |
-| `md5` | 给了下载地址时必填 | 插件包 zip 的 MD5。缺失或对不上，客户端会拒绝下载 |
+| `sha256` | 给了下载地址时必填 | 插件包 zip 的 64 位小写 SHA-256（主校验字段）。缺失或对不上，客户端会拒绝下载 |
+| `md5` | 兼容保留 | 插件包 zip 的 MD5（可选） |
 | `size` | 否 | 字节数，仅用于展示 |
 | `file` | DLL 插件必填 | 插件本体 DLL 文件名 |
-| `fileMd5` | 跟 `file` 一起 | 本体 DLL 的 MD5，加载前核验 |
-| `deps` | DLL 插件有依赖时 | 依赖 DLL 清单，每项 `file` + `md5`，同样逐一核验 |
+| `fileSha256` | 跟 `file` 一起 | 本体 DLL 的 SHA-256，加载前核验（旧字段 `fileMd5` 仅兼容保留） |
+| `deps` | DLL 插件有依赖时 | 依赖 DLL 清单，每项 `file` + `sha256`（旧字段 `md5` 仅兼容保留），同样逐一核验 |
 | `installTo` | 仅 `tool`/`runtime` | 装到数据目录下的哪个子目录 |
 | `recommended` | 否 | 设为 `true` 时在插件中心显示「推荐」标签并靠前展示 |
 | `termsOfUse` | 否 | 插件使用协议（Markdown）。填了之后，用户首次安装前会弹窗阅读并同意；不填不弹 |
 | `privacyPolicy` | 否 | 插件隐私政策（Markdown）。填了之后，用户首次安装前会弹窗阅读并同意；不填不弹 |
 
-## MD5 怎么算
+## SHA-256 怎么算
 
 ```bash
-md5sum demo-theme.zip      # Linux / macOS
-certutil -hashfile demo-theme.zip MD5   # Windows
+sha256sum demo-theme.zip                  # Linux / macOS
+certutil -hashfile demo-theme.zip SHA256  # Windows CMD
+Get-FileHash demo-theme.zip -Algorithm SHA256  # PowerShell
 ```
 
 只管到"包有没有被换过"。客户端不验证作者身份，装什么由用户自己判断；安装动作仍要用户点确认。

@@ -134,17 +134,18 @@ public sealed class MyLyricsPlugin : ILyricsPlugin
   - `GetCoverImage()` 拿当前封面字节、`GetCoverAccent()` 拿宿主统一提取的封面主强调色 hex、`GetThemeAccent()` 拿程序强调色；
   - `GetPlayback()` 拿当前曲目与实时进度快照、`SendMediaCommand(...)` 下发播控与拖动进度指令；
   - `GetHostControlState()` 拿壁纸/演出/可跳转能力状态、`SendHostCommand(...)` 下发壁纸暂停、静音、退出及演出开关/暂停指令（v1.6.0 新增）；
-  - `ReadAudioSpectrum(Span<float>)` 读宿主共享的 WASAPI 回环实时频谱电平（0–1，多插件复用同一份 FFT，零额外采集开销）。
+  - `ReadAudioSpectrum(Span<float>)` 读宿主共享的 WASAPI 回环实时频谱电平（0–1，多插件复用同一份 FFT，零额外采集开销）；
+  - `ShowToast(string message, string? accentHex = null)` 调用宿主统一轻提示（主程序有焦点时弹窗内气泡，焦点在桌面/其他应用时弹桌面右上角置顶提示，不抢焦点不挡鼠标；请勿在插件内自行再造 `ToastWindow`）。
 - **写日志**：`IPluginContext.Log(message)`，落在主程序日志里，带插件 Id 前缀。
 
-生命周期四步：加载（MD5 + 契约声明都过关）→ `Initialize(context)` 调一次 → 之后宿主按接口按需调方法 → 卸载/更新的收尾流程中 `Shutdown()` 被调用，然后整个加载上下文被回收。`Shutdown` 带默认空实现，没有要清理的资源可以不实现；实现了就把窗口、计时器、后台任务收干净，且不得依赖它只被调用一次，重复调用不能出错。禁用桌面面板插件走的是 `RefreshPanel`（开关关掉后再调的那次就是收走窗口的信号），宿主退出不保证调 `Shutdown`，别拿它当存盘时机。
+生命周期四步：加载（SHA-256 + 签名/信任登记 + 契约声明都过关）→ `Initialize(context)` 调一次 → 之后宿主按接口按需调方法 → 卸载/更新的收尾流程中 `Shutdown()` 被调用，然后整个加载上下文被回收。`Shutdown` 带默认空实现，没有要清理的资源可以不实现；实现了就把窗口、计时器、后台任务收干净，且不得依赖它只被调用一次，重复调用不能出错。禁用桌面面板插件走的是 `RefreshPanel`（开关关掉后再调的那次就是收走窗口的信号），宿主退出不保证调 `Shutdown`，别拿它当存盘时机。
 
 ## 插件不允许干什么
 
 这些不是建议，是加载器和宿主的硬边界：
 
 - **没登记的 DLL 不执行**。插件目录里来路不明的文件直接拒绝加载，界面会明示「未在仓库登记」。
-- **MD5 对不上不执行**。文件被换过、下坏了，一律「核验错误，请重新下载」。
+- **SHA-256 对不上不执行**。文件被换过、下坏了，一律「核验错误，请重新下载」。
 - **契约声明不一致不执行**。你声明的版本和主程序对不上，在实例化之前就被拒载，代码一行不跑。
 - **不碰宿主内部对象**。数据库、壁纸后端、播放器、主窗口都不是公开 API；插件访问宿主功能的公开通道是 `IPluginContext`，别绕过它摸内部实现。
 - **没有文件系统自由**。唯一允许写的位置是宿主调 `DownloadAsync` 时传入的目标目录；要持久化只能走自己的设置项。
@@ -163,12 +164,12 @@ D:\...\DimensionalRadio\scripts\pack-plugin.ps1 `
     -Project D:\...\src\DimensionalRadio.Plugins.Lyrics\DimensionalRadio.Plugins.Lyrics.csproj
 ```
 
-它会构建、收集 DLL、压成 `packages/<短名>-plugin.zip`、算好 zip 和每个 DLL 的 MD5，最后打印一段可以直接粘进本仓库 `plugins.json` 的条目。补齐尖括号里的显示信息和 `notes`，推送仓库即可。
+它会构建、收集 DLL、压成 `packages/<短名>-plugin.zip`、算好 zip 和每个 DLL 的 SHA-256（及兼容 MD5），最后打印一段可以直接粘进本仓库 `plugins.json` 的条目。补齐尖括号里的显示信息和 `notes`，推送仓库即可。
 
 注意装载端的规矩（都会被拒，别踩）：
 
-- **换 DLL 前先退出主程序**，再同步 `plugins.json` 里对应的 `fileMd5`/`deps` MD5。
-- 依赖 DLL 也逐一登记 MD5；下载端的包级 `md5` 是 zip 本体的校验。
+- **换 DLL 前先退出主程序**，再同步 `plugins.json` 里对应的 `fileSha256` / `deps[].sha256`（旧字段 `fileMd5` / `deps[].md5` 仅作兼容保留）。
+- 依赖 DLL 也逐一登记 SHA-256；下载端的包级 `sha256` 是 zip 本体的校验。
 - `version` 要和程序集版本一致，客户端拿它判断有没有更新。
 
 ## 插件分类
